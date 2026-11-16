@@ -1,0 +1,11 @@
+<p><strong>Exercise:</strong>Make an ordered list ( using the ol and li tags ). For each item, output a math problem using 
+    each operator least once and two numbers between 1 and 9 ( i.e. 1+9=????? ).</p>
+
+<bx:output>
+    <ol>
+        <li>Addition 1 + 9 = #1+9#</li>
+        <li>Subtraction 8 - 3 = #8-3#</li>
+        <li>Multiplication 4 * 5 = #4*5#</li>
+        <li>Division 9 / 3 = #9/3#</li>
+    </ol>
+</bx:output>

@@ -1,0 +1,105 @@
+<h3>My Array</h3>
+<p id="a07e67e4-5a02-4b59-ae4c-1c6ef8035771" class=""><strong>Exercise</strong>: Create some objects using the same model
+    you created on the MyObjects page. Populate three more of them with three more books from the 10 Books Exercise. Put each of the objects in its
+    own index in an Array and dump it out. Are you starting to see how an array of objects can be a powerful
+    thing? If not, no stress but stay tuned. I know that this exercise is repetitive. In a few screens we are
+    going to see how we can make the computer create the objects and arrays we want more easily and
+    automatically. For now though, just type it out.</p>
+
+ <bx:output>
+    <!--- Create the array of book objects from your Excel --->
+    <bx:set books = [
+        {
+            title: "48 Laws of Power",
+            author: "Robert Greene",
+            releaseYear: 1998,
+            publisher: "Viking",
+            pages: 452,
+            genre: "Self Help",
+            goodreadsRating: 4.08,
+            targetAudience: "Adults",
+            fictionVsNonfiction: "Nonfiction",
+            numberInSeries: "N/A",
+            numberOfBooks: 1,
+            price: 18.99
+        },
+        {
+            title: "Atomic Habits",
+            author: "James Clear",
+            releaseYear: 2018,
+            publisher: "Avery",
+            pages: 320,
+            genre: "Self Help",
+            goodreadsRating: 4.3,
+            targetAudience: "Adults",
+            fictionVsNonfiction: "Nonfiction",
+            numberInSeries: "N/A",
+            numberOfBooks: 1,
+            price: 16.50
+        },
+        {
+            title: "The Four Agreements",
+            author: "Don Miguel",
+            releaseYear: 1997,
+            publisher: "Tarcher",
+            pages: 160,
+            genre: "Spirituality",
+            goodreadsRating: 4.19,
+            targetAudience: "Adults",
+            fictionVsNonfiction: "Nonfiction",
+            numberInSeries: "N/A",
+            numberOfBooks: 1,
+            price: 12.99
+        },
+        {
+            title: "Twilight",
+            author: "Stephenie Meyer",
+            releaseYear: 2005,
+            publisher: "Little, Brown",
+            pages: 498,
+            genre: "Fantasy",
+            goodreadsRating: 3.68,
+            targetAudience: "Young Adult",
+            fictionVsNonfiction: "Fiction",
+            numberInSeries: 1,
+            numberOfBooks: 5,
+            price: 14.75
+        },
+        {
+            title: "The Hunger Games",
+            author: "Suzanne Collins",
+            releaseYear: 2008,
+            publisher: "Scholastic Press",
+            pages: 374,
+            genre: "Dystopian",
+            goodreadsRating: 4.34,
+            targetAudience: "Young Adult",
+            fictionVsNonfiction: "Fiction",
+            numberInSeries: 1,
+            numberOfBooks: 5,
+            price: 13.25
+        }
+    ] />
+
+    <bx:set totalPrice = 0 />
+
+    <bx:loop array="#books#" item="book">
+        <p><strong>Book Title:</strong> #book.title#</p>
+        <p><strong>Author:</strong> #book.author#</p>
+        <p><strong>Release Year:</strong> #book.releaseYear#</p>
+        <p><strong>Publisher:</strong> #book.publisher#</p>
+        <p><strong>Pages:</strong> #book.pages#</p>
+        <p><strong>Genre:</strong> #book.genre#</p>
+        <p><strong>Goodreads rating:</strong> #book.goodreadsRating#</p>
+        <p><strong>Target Audience:</strong> #book.targetAudience#</p>
+        <p><strong>Fiction vs Nonfiction:</strong> #book.fictionVsNonfiction#</p>
+        <p><strong>Number in Series:</strong> #book.numberInSeries#</p>
+        <p><strong>Number of books:</strong> #book.numberOfBooks#</p>
+        <p><strong>Price:</strong> $#numberFormat(book.price, "0.00")#</p>
+        <hr />
+
+        <bx:set totalPrice = totalPrice + book.price />
+    </bx:loop>
+
+    <p><strong>Total Price of Books:</strong> $#numberFormat(totalPrice, "0.00")#</p>
+</bx:output>

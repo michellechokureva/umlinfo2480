@@ -1,0 +1,48 @@
+<h1>My Objects</h1>
+<p>take one of your 10 Books in Excel books and create a BoxLang structure out of it's metadata. 
+    Use multiple structures to model as much of the metadata as you can including data from all four Excel Sheets 
+    (or SQL Tables). When you are done, dump out each of the objects you created.</p>
+
+    <bx:set myBook = {
+  title: "Atomic Habits",
+  pages: 320,
+  author: {
+    firstName: "James",
+    lastName: "Clear"
+  },
+  publisher: {
+    name: "Avery",
+    location: "United States"
+  },
+  yearPublished: 2018,
+  genres: ["Self Help"],
+  goodreadsRating: 4.3,
+  targetAudience: "Adults",
+  fictionVsNonfiction: "Nonfiction",
+  numberInSeries: "N/A",
+  numberOfBooks: 1,
+  format: "Hardcover",
+  language: "English",
+  condition: "New",
+  publicationCountry: "United States"
+} />
+
+<bx:output>
+  <p>
+    Dot Notation:<br>
+    #myBook.title# by #myBook.author.firstName# #myBook.author.lastName#
+  </p>
+
+  <p>
+    Bracket Notation:<br>
+    #myBook["title"]# by #myBook["author"]["firstName"]# #myBook["author"]["lastName"]#
+  </p>
+
+  <p>
+    Genre: #myBook.genres[1]#<br>
+    Goodreads Rating: #myBook.goodreadsRating#<br>
+    Target Audience: #myBook.targetAudience#
+  </p>
+</bx:output>
+
+<bx:dump var="#myBook#" />

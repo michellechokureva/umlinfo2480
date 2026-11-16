@@ -1,0 +1,7 @@
+{
+    "app":{
+        "cfengine":"boxlang"
+    },
+    "name":"boxlang-homework",
+    "webroot=.":true
+}
