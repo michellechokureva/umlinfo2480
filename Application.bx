@@ -1,7 +1,7 @@
 class {
 
-    this.name = 'USERNAMEHERE';
-    this.dsource = 'USERNAMEHERE';
+    this.name = 'Michelle_Chokureva';
+    this.dsource = 'Michelle_Chokureva';
     this.sessionmanagement = 'true';
 
     public function onApplicationStart() {
