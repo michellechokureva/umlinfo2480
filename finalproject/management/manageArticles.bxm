@@ -33,9 +33,9 @@
     <input type="text" class="form-control" id="floatingInput" placeholder="Article Title" name="title" value="#articleData.title#">
     <label for="floatingInput">Title</label>
 </div>
-<div class="form-floating">
+<div>
+    <label for="floatingTextarea">Description / Body</label>
     <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea" name="description">#articleData.description#</textarea>
-   <label for="floatingTextarea">Description / Body</label>
 </div>
 <div class="form-check">
     <input class="form-check-input" type="checkbox" value="1" id="checkDefault" name="active" #articleData.active==1 ? "checked" : ""#>
@@ -49,3 +49,13 @@
         </div>
     </div>
 </bx:output>
+<script src="https://cdn.jsdelivr.net/npm/hugerte@1.0.15/hugerte.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hugerte@1.0.15/skins/ui/oxide/skin.min.css">
+<script type="text/javascript">
+    hugerte.init({
+        selector: 'textarea',
+        plugins: 'a_hugerte_plugin',
+        a_plugin_option: true,
+        a_configuration_option: 400
+    });
+</script>

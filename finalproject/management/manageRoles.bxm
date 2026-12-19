@@ -1,0 +1,55 @@
+<bx:output>
+    <bx:param name="roleId" default="-1" />
+    <bx:set roleService = new finalproject.common.Roles() />
+
+    <bx:if form.keyExists("name")>
+        <bx:set roleService.saveRole(form.name, form.description, form.roleId) />
+    </bx:if>
+
+    <bx:set allRoles = roleService.allRoles() />
+
+    <div class="row">
+        <div class="col-sm-3">
+            <ul class="list-group">
+                <li>
+                    <a href="#cgi.script_name#?tool=manageRoles&roleId=0">
+                        New
+                    </a>
+                </li>
+
+                <bx:loop array="#allRoles#" index="role">
+                    <li>
+                        <a href="#cgi.script_name#?tool=manageRoles&roleId=#role.id#">
+                          #role.name#
+                        </a>
+                    </li>
+                </bx:loop>
+            </ul>
+        </div>
+
+        <div class="col-sm-9">
+            <bx:if roleId gt -1>
+                <bx:set roles = roleService.getRoleById(roleId) />
+                <bx:set roleData = roles.len() ? roles[1] : {"id":0,"name":"","description":""} />
+
+                <form method="POST" action="#cgi.script_name#?tool=manageRoles">
+
+                    <input type="hidden" name="roleId" value="#roleData.id#" />
+
+                    <div class="form-floating mb-3">
+                      <input type="text" class="form-control" id="floatingInput" placeholder="Role Name" name="name" value="#roleData.name#">
+                        <label for="floatingInput">Name</label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="floatingTextarea">Description</label>
+                       <textarea class="form-control" id="floatingTextarea" name="description">#roleData.description#</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save</button>
+
+                </form>
+            </bx:if>
+        </div>
+    </div>
+</bx:output>

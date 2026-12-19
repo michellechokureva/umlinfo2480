@@ -1,1 +1,59 @@
-manageBooks
+<bx:output>
+<bx:param name="bookId" default="-1" />
+<bx:set bookService = new finalproject.common.Users() />
+<bx:if form.keyExists("title")>
+    <bx:set bookService.saveBook(form.isbn13, form.title, form.isbn, form.weight, form.pages) />
+</bx:if>
+<bx:set allBooks = bookService.allBooks() />
+    <div class="row">
+        <div class="col-sm-3">
+<ul class="list-group">
+ <li>
+    <a href="#cgi.script_name#?tool=manageBooks&bookId=0">
+        New
+    </a>
+</li>
+<bx:loop array="#allBooks#" index="book">
+    <li>
+        <a href="#cgi.script_name#?tool=manageBooks&bookId=#book.isbn13#">
+            #book.title#
+        </a>
+    </li>
+</bx:loop>
+</ul>
+        </div>
+        <div class="col-sm-9">
+<bx:if bookId gt -1>
+<bx:set books = bookService.getBookById(bookId) />
+<bx:set bookData = books.len() ? books[1] : {"isbn13":"","title":"","isbn":"","weight":0,"pages":0} />
+           <form method="POST" action="#cgi.script_name#?tool=manageBooks">
+<div class="form-floating mb-3">
+    <input type="text" class="form-control" id="floatingISBN13" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#">
+    <label for="floatingISBN13">ISBN13</label>
+</div>
+
+<div class="form-floating mb-3">
+    <input type="text" class="form-control" id="floatingTitle" placeholder="Title" name="title" value="#bookData.title#">
+    <label for="floatingTitle">Title</label>
+</div>
+
+<div class="form-floating mb-3">
+    <input type="text" class="form-control" id="floatingISBN" placeholder="ISBN" name="isbn" value="#bookData.isbn#">
+    <label for="floatingISBN">ISBN</label>
+</div>
+
+<div class="form-floating mb-3">
+    <input type="number" class="form-control" id="floatingWeight" placeholder="Weight" name="weight" value="#bookData.weight#">
+    <label for="floatingWeight">Weight</label>
+</div>
+
+<div class="form-floating mb-3">
+    <input type="number" class="form-control" id="floatingPages" placeholder="Pages" name="pages" value="#bookData.pages#">
+    <label for="floatingPages">Pages</label>
+</div>
+<button type="submit" class="btn btn-primary">Save</button>
+</form>
+</bx:if>
+        </div>
+    </div>
+</bx:output>

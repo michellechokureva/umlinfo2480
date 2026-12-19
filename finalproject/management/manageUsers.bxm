@@ -1,1 +1,70 @@
-manageUsers
+<bx:output>
+    <bx:param name="userId" default="-1" />
+    <bx:set userService = new finalproject.common.Users() />
+
+    <bx:if form.keyExists("firstname")>
+        <bx:set userService.saveUser(form.firstname, form.lastname, form.middlename, form.email, form.bio, form.userId) />
+    </bx:if>
+
+    <bx:set allUsers = userService.allUsers() />
+
+    <div class="row">
+        <div class="col-sm-3">
+            <ul class="list-group">
+                <li>
+                    <a href="#cgi.script_name#?tool=manageUsers&userId=0">
+                        New
+                    </a>
+                </li>
+
+                <bx:loop array="#allUsers#" index="person">
+                    <li>
+                        <a href="#cgi.script_name#?tool=manageUsers&userId=#person.id#">
+                            #htmlEditFormat(person.firstname)# #htmlEditFormat(person.lastname)#
+                        </a>
+                    </li>
+                </bx:loop>
+            </ul>
+        </div>
+
+        <div class="col-sm-9">
+            <bx:if userId gt -1>
+               <bx:set users = userService.getUserById(userId) />
+                <bx:set userData = users.len() ? users[1] : {"id":0,"firstname":"","lastname":"","middlename":"","email":"","bio":""} />
+
+                <form method="POST" action="#cgi.script_name#?tool=manageUsers">
+
+                    <input type="hidden" name="userId" value="#userData.id#" />
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="firstname" name="firstname" placeholder="First Name" value="#htmlEditFormat(userData.firstname)#" />
+                        <label for="firstname">First Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="lastname" name="lastname" placeholder="Last Name" value="#htmlEditFormat(userData.lastname)#" />
+                        <label for="lastname">Last Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="middlename" name="middlename" placeholder="Middle Name" value="#htmlEditFormat(userData.middlename)#" />
+                        <label for="middlename">Middle Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Email" value="#htmlEditFormat(userData.email)#" />
+                        <label for="email">Email</label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="bio">Bio</label>
+                        <textarea class="form-control" id="bio" name="bio">#htmlEditFormat(userData.bio)#</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save</button>
+
+                </form>
+            </bx:if>
+        </div>
+    </div>
+</bx:output>

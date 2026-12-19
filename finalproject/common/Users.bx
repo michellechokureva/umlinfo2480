@@ -1,0 +1,57 @@
+
+class {
+    function saveUser(required string firstname="", required string lastname="", required string middlename="", required string email="", required string bio="", id="0") {
+        arguments.id = !isValid("numeric",arguments.id) ? 0 : arguments.id;
+
+        queryExecute("
+            INSERT INTO people (id, firstname, lastname, middlename, email, bio)
+            VALUES (:id, :firstname, :lastname, :middlename, :email, :bio)
+            ON DUPLICATE KEY UPDATE
+            firstname=:firstname,
+            lastname=:lastname,
+            middlename=:middlename,
+            email=:email,
+            bio=:bio
+        ", {
+            id: arguments.id,
+            firstname: arguments.firstname,
+            lastname: arguments.lastname,
+            middlename: arguments.middlename,
+            email: arguments.email,
+            bio: arguments.bio
+        });
+    }
+
+    function allUsers() {
+        return queryExecute("SELECT * FROM people", {}, {returntype:"array"});
+    }
+
+    function getUserById(required numeric userId) {
+        return queryExecute("SELECT * FROM people WHERE id = :userId", {userId:arguments.userId}, {returntype:"array"});
+    }
+    function saveBook(required string isbn13="", required string title="", required string isbn="", required numeric weight=0, required numeric pages=0) {
+        queryExecute("
+            INSERT INTO books (ISBN13, title, ISBN, weight, pages)
+            VALUES (:isbn13, :title, :isbn, :weight, :pages)
+            ON DUPLICATE KEY UPDATE
+            title=:title,
+            ISBN=:isbn,
+            weight=:weight,
+            pages=:pages
+        ", {
+            isbn13: arguments.isbn13,
+            title: arguments.title,
+            isbn: arguments.isbn,
+            weight: arguments.weight,
+            pages: arguments.pages
+        });
+    }
+
+    function allBooks() {
+        return queryExecute("SELECT * FROM books", {}, {returntype:"array"});
+    }
+
+    function getBookById(required string bookId) {
+        return queryExecute("SELECT * FROM books WHERE ISBN13 = :bookId", {bookId:arguments.bookId}, {returntype:"array"});
+    }
+}

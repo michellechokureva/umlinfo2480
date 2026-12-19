@@ -1,1 +1,14 @@
-articles
+<bx:param name="articleId" default="0" />
+<bx:set articleService = new finalproject.common.Articles() />
+<bx:set currentArticle = articleService.allArticles(active=1, id=articleId) />
+
+<bx:output>
+    <bx:if currentArticle.len() EQ 0 OR articleId LTE 0>
+        <h2>Article Not Found</h2>
+    <bx:else>
+        <h2>#currentArticle[1].title#</h2>
+        <div>
+            #currentArticle[1].description#
+        </div>
+    </bx:if>
+</bx:output>

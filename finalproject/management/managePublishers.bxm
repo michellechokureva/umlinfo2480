@@ -1,0 +1,60 @@
+
+<bx:output>
+<bx:param name="publisherId" default="-1" />
+<bx:set publisherService = new finalproject.common.Publishers() />
+<bx:if form.keyExists("name")>
+    <bx:set publisherService.savePublisher(form.name, form.street, form.city, form.state, form.publisherId) />
+</bx:if>
+<bx:set allPublishers = publisherService.allPublishers() />
+
+    <div class="row">
+        <div class="col-sm-3">
+<ul class="list-group">
+    <li>
+        <a href="#cgi.script_name#?tool=managePublishers&publisherId=0">
+            New
+        </a>
+    </li>
+    <bx:loop array="#allPublishers#" index="publisher">
+        <li>
+            <a href="#cgi.script_name#?tool=managePublishers&publisherId=#publisher.id#">
+                #publisher.name#
+            </a>
+        </li>
+    </bx:loop>
+</ul>
+        </div>
+        <div class="col-sm-9">
+<bx:if publisherId gt -1>
+    <bx:set publishers = publisherService.getPublisherById(publisherId) />
+    <bx:set publisherData = publishers.len() ? publishers[1] : {"id":0,"name":"","street":"","city":"","state":""} />
+
+    <form method="POST" action="#cgi.script_name#?tool=managePublishers">
+        <input type="hidden" name="publisherId" value="#publisherData.id#" />
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="floatingName" placeholder="Name" name="name" value="#publisherData.name#">
+            <label for="floatingName">Name</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="floatingStreet" placeholder="Street" name="street" value="#publisherData.street#">
+            <label for="floatingStreet">Street</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="floatingCity" placeholder="City" name="city" value="#publisherData.city#">
+            <label for="floatingCity">City</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="floatingState" placeholder="State" name="state" value="#publisherData.state#">
+            <label for="floatingState">State</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</bx:if>
+    </div>
+</div>
+</bx:output>
