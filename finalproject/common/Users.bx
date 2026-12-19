@@ -29,23 +29,27 @@ class {
     function getUserById(required numeric userId) {
         return queryExecute("SELECT * FROM people WHERE id = :userId", {userId:arguments.userId}, {returntype:"array"});
     }
-    function saveBook(required string isbn13="", required string title="", required string isbn="", required numeric weight=0, required numeric pages=0) {
-        queryExecute("
-            INSERT INTO books (ISBN13, title, ISBN, weight, pages)
-            VALUES (:isbn13, :title, :isbn, :weight, :pages)
-            ON DUPLICATE KEY UPDATE
-            title=:title,
-            ISBN=:isbn,
-            weight=:weight,
-            pages=:pages
-        ", {
-            isbn13: arguments.isbn13,
-            title: arguments.title,
-            isbn: arguments.isbn,
-            weight: arguments.weight,
-            pages: arguments.pages
-        });
-    }
+   function saveBook(required string isbn13="", required string title="", required string isbn="", required numeric weight=0, required numeric pages=0, publisherId=0, image="") {
+    queryExecute("
+        INSERT INTO books (ISBN13, title, ISBN, weight, pages, publisherId, image)
+        VALUES (:isbn13, :title, :isbn, :weight, :pages, :publisherId, :image)
+        ON DUPLICATE KEY UPDATE
+        title=:title,
+        ISBN=:isbn,
+        weight=:weight,
+        pages=:pages,
+        publisherId=:publisherId,
+        image=:image
+    ", {
+        isbn13: arguments.isbn13,
+        title: arguments.title,
+        isbn: arguments.isbn,
+        weight: arguments.weight,
+        pages: arguments.pages,
+        publisherId: arguments.publisherId,
+        image: arguments.image
+    });
+}
 
     function allBooks() {
         return queryExecute("SELECT * FROM books", {}, {returntype:"array"});

@@ -1,8 +1,13 @@
 <bx:output>
 <bx:param name="bookId" default="-1" />
 <bx:set bookService = new finalproject.common.Users() />
+<bx:set publisherService = new finalProject.common.Publishers() />
 <bx:if form.keyExists("title")>
-    <bx:set bookService.saveBook(form.isbn13, form.title, form.isbn, form.weight, form.pages) />
+<bx:if form.keyExists("bookCover") && form.bookCover.len()>
+    <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
+    <bx:set form.image=fileData.serverFile />
+</bx:if>
+   <bx:set bookService.saveBook(form.isbn13, form.title, form.isbn, form.weight, form.pages, form.publisherId, form.image) />
 </bx:if>
 <bx:set allBooks = bookService.allBooks() />
     <div class="row">
@@ -24,9 +29,10 @@
         </div>
         <div class="col-sm-9">
 <bx:if bookId gt -1>
+<bx:set publishers = publisherService.allPublishers() />
 <bx:set books = bookService.getBookById(bookId) />
-<bx:set bookData = books.len() ? books[1] : {"isbn13":"","title":"","isbn":"","weight":0,"pages":0} />
-           <form method="POST" action="#cgi.script_name#?tool=manageBooks">
+<bx:set bookData = books.len() ? books[1] : {"isbn13":"","title":"","isbn":"","weight":0,"pages":0,"publisherId":0,"image":""} />
+           <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data">
 <div class="form-floating mb-3">
     <input type="text" class="form-control" id="floatingISBN13" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#">
     <label for="floatingISBN13">ISBN13</label>
@@ -50,6 +56,25 @@
 <div class="form-floating mb-3">
     <input type="number" class="form-control" id="floatingPages" placeholder="Pages" name="pages" value="#bookData.pages#">
     <label for="floatingPages">Pages</label>
+</div>
+<div class="form-floating mb-3">
+    <select name="publisherId" class="form-select" aria-label="Default select example" id="publisherId">
+        <option value="">Select Publisher</option>
+        <bx:loop array="#publishers#" index="publisher">
+            <option value="#publisher.id#" #bookData.publisherId eq publisher.id ? "selected" : ""#>#publisher.name#</option>
+        </bx:loop>
+    </select>
+    <label for="publisherId">Publisher</label>
+</div>
+<label for="bookCover">Cover</label>
+<div class="row">
+    <div class="col-sm-3">
+        <img src="/images/#bookData.image#" alt="#bookData.title#" class="img-fluid">
+    </div>
+    <div class="col-sm-9">
+        <input type="hidden" class="form-control" id="floatingInput" placeholder="Image" name="image" value="#bookData.image#">
+        <input type="file" name="bookCover" id="bookCover" accept="image/*" class="form-control">
+    </div>
 </div>
 <button type="submit" class="btn btn-primary">Save</button>
 </form>
