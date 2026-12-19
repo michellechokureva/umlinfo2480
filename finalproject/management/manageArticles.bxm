@@ -49,3 +49,15 @@
         </div>
     </div>
 </bx:output>
+
+<!--- TODO: Add rich text editor for bio field. Just because.--->
+<script src="https://cdn.jsdelivr.net/npm/hugerte@1.0.15/hugerte.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hugerte@1.0.15/skins/ui/oxide/skin.min.css">
+<script type="text/javascript">
+    hugerte.init({
+        selector: 'textarea',
+        plugins: 'a_hugerte_plugin',
+        a_plugin_option: true,
+        a_configuration_option: 400
+    });
+</script>
