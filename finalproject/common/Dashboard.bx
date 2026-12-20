@@ -1,0 +1,19 @@
+class {
+
+    function dashboardCounts(){
+        return queryExecute("
+            SELECT
+            (SELECT count(*) FROM books) as bookCount,
+            (SELECT count(*) FROM publishers) as publisherCount,
+            (SELECT count(*) FROM people) as peopleCount
+        ",{},{returntype:"array"})[1];
+    }
+    function publisherStock(){
+        return queryExecute("SELECT p.name, count(b.isbn13) as bookCount
+        FROM publishers p
+        LEFT JOIN books b ON p.id = b.publisherId
+        GROUP BY p.name
+        order by bookCount desc
+        ",{},{returntype:"array"});
+    }
+}

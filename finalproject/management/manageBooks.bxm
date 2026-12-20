@@ -2,6 +2,9 @@
 <bx:param name="bookId" default="-1" />
 <bx:set bookService = new finalproject.common.Users() />
 <bx:set publisherService = new finalProject.common.Publishers() />
+<bx:if form.keyExists("authorisbn13") && form.keyExists("personId") && form.keyExists("roleId")>
+    <bx:set bookService.saveAuthor(form.authorisbn13, form.personId, form.roleId) />
+</bx:if>
 <bx:if form.keyExists("title")>
 <bx:if form.keyExists("bookCover") && form.bookCover.len()>
     <bx:file action="upload" filefield="bookCover" destination="/images" nameconflict="makeunique" result="fileData" />
@@ -32,6 +35,7 @@
 <bx:set publishers = publisherService.allPublishers() />
 <bx:set books = bookService.getBookById(bookId) />
 <bx:set bookData = books.len() ? books[1] : {"isbn13":"","title":"","isbn":"","weight":0,"pages":0,"publisherId":0,"image":""} />
+<bx:set authorInfo = bookService.bookCredits(bookData.isbn13) />
            <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data">
 <div class="form-floating mb-3">
     <input type="text" class="form-control" id="floatingISBN13" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#">
@@ -78,6 +82,28 @@
 </div>
 <button type="submit" class="btn btn-primary">Save</button>
 </form>
+<section style="border: solid thin gray; padding:3px; border-radius:15px; margin-top:10px">
+    <legend>Authors and Contributors</legend>
+    <bx:include template="authorInput.bxm" />
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            <bx:loop array="#authorInfo#" item="author" index="i">
+                <tr>
+                    <th scope="row">#i#</th>
+                    <td>#author.firstName# #author.lastName#</td>
+                    <td>#author.name#</td>
+                </tr>
+            </bx:loop>
+        </tbody>
+    </table>
+</section>
 </bx:if>
         </div>
     </div>

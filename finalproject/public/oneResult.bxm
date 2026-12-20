@@ -1,1 +1,6 @@
-oneResult
+<bx:output>
+    <div>Title: #bookInfo[1].title#</div>
+    <div>ISBN13: #bookInfo[1].ISBN13#</div>
+  <div>Pages: #bookInfo[1].pages#</div>
+    <div>Weight: #bookInfo[1].weight#</div>
+</bx:output>

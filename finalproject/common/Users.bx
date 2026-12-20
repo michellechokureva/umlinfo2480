@@ -58,4 +58,29 @@ class {
     function getBookById(required string bookId) {
         return queryExecute("SELECT * FROM books WHERE ISBN13 = :bookId", {bookId:arguments.bookId}, {returntype:"array"});
     }
+function bookCredits(required string isbn13="") {
+
+    return queryExecute("SELECT * FROM bookCredit
+        left outer join people on bookCredit.personId=people.id
+        left outer join roles on bookCredit.roleId=roles.id
+        where isbn13=:isbn13",
+        {isbn13:arguments.isbn13},
+        {returntype:"array"});
+    }
+
+    function saveAuthor(required string isbn13="", required numeric personId=0, required numeric roleId=0) {
+    queryExecute("
+        INSERT into bookCredit (isbn13, personId, roleId)
+        VALUES (:isbn13, :personId, :roleId)
+        ON DUPLICATE KEY UPDATE roleId=:roleId
+    ",{
+        isbn13:arguments.isbn13,
+        personId:arguments.personId,
+        roleId:arguments.roleId
+    });
+}
+    function searchBooks(isbn13="", title=""){
+        return queryExecute("SELECT * FROM books where (isbn13=:isbn or title like :title)",
+            {isbn:isbn13, title="%#title#%"},{returntype:"array"});
+    }
 }
